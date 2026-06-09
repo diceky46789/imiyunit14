@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<title>語順スロット英作文 v14</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<header class="top">
+  <h1>語順スロット英作文 v14</h1>
+  <p>英語に出てくる順番のまま、slot1 → slot2 → slot3…で英文を作る練習</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="practice">練習</button>
+  <button class="tab" data-tab="explain">解説</button>
+  <button class="tab" data-tab="list">一覧</button>
+  <button class="tab" data-tab="settings">設定</button>
+</nav>
+
+<main>
+<section id="practice" class="tabPage activePage">
+  <section class="card" id="practiceCard">
+    <div class="metaRow">
+      <span id="counter">0 / 0</span>
+      <span id="tagBadge">category</span>
+    </div>
+
+    <div class="label">日本語</div>
+    <div id="jpText" class="jpText"></div>
+
+    <div class="label">語順スロット</div>
+    <div id="slotArea" class="slotArea"></div>
+
+    <textarea id="fullInput" placeholder="全文も入力したい場合はここに入力できます"></textarea>
+
+    <div class="buttonRow">
+      <button id="checkBtn" class="primary">答えを見る</button>
+      <button id="clearBtn">クリア</button>
+      <button id="speakJpBtn">日本語</button>
+      <button id="speakEnBtn">英語</button>
+    </div>
+    <div class="buttonRow">
+      <button id="prevBtn">前へ</button>
+      <button id="nextBtn">次へ</button>
+      <button id="autoBtn">連続再生</button>
+    </div>
+    <div class="ratingRow">
+      <button data-rate="1">難しい</button>
+      <button data-rate="2">もう少し</button>
+      <button data-rate="3">できた</button>
+      <button data-rate="4">簡単</button>
+      <button id="excludeBtn">除外</button>
+    </div>
+  </section>
+</section>
+
+<section id="explain" class="tabPage">
+  <section class="card">
+    <div class="label">英語</div>
+    <div id="enText" class="enText"></div>
+    <div class="label">語順分解</div>
+    <div id="structureText" class="structureText"></div>
+    <div class="label">解説</div>
+    <div id="exText" class="exText"></div>
+  </section>
+</section>
+
+<section id="list" class="tabPage">
+  <section class="panel">
+    <div class="listControls">
+      <label>一覧項目
+        <select id="listFieldSelect">
+          <option value="label">スロット分類</option>
+          <option value="slot">スロット語句</option>
+          <option value="category">カテゴリ</option>
+        </select>
+      </label>
+      <label>一覧内検索
+        <input id="listSearch" type="search" placeholder="can, be harvested, 文頭副詞句 など">
+      </label>
+    </div>
+    <div id="listStats" class="listStats"></div>
+    <div id="unitList" class="unitList"></div>
+  </section>
+</section>
+
+<section id="settings" class="tabPage">
+  <section class="panel">
+    <div class="settingsGrid">
+      <label>カテゴリ
+        <select id="categorySelect"></select>
+      </label>
+      <label>出題順
+        <select id="orderSelect">
+          <option value="sequential">CSV順</option>
+          <option value="random">ランダム</option>
+          <option value="weak">苦手優先</option>
+          <option value="excluded">除外のみ</option>
+        </select>
+      </label>
+      <label>問題検索
+        <input id="searchInput" type="search" placeholder="退院、can、文頭副詞句 など">
+      </label>
+      <label>ヒント段階
+        <select id="hintLevel">
+          <option value="0">ヒントなし</option>
+          <option value="1">slot1のみ表示</option>
+          <option value="2">slot1-2まで表示</option>
+          <option value="3">slot1-3まで表示</option>
+          <option value="all">すべて表示</option>
+        </select>
+      </label>
+      <label>日本語音声
+        <select id="jaVoice"></select>
+      </label>
+      <label>英語音声
+        <select id="enVoice"></select>
+      </label>
+      <label>読み上げ速度
+        <input id="rateRange" type="range" min="0.5" max="1.2" step="0.05" value="0.85">
+      </label>
+      <label>日本語と英語の間隔
+        <input id="gapRange" type="range" min="300" max="3000" step="100" value="900">
+      </label>
+      <label>文字サイズ
+        <input id="fontRange" type="range" min="16" max="30" step="1" value="20">
+      </label>
+      <label class="checkLabel">
+        <input id="autoSpeakCheck" type="checkbox" checked>
+        次の問題で日本語を自動再生
+      </label>
+    </div>
+
+    <div class="customBlock">
+      <h2>CSVで問題を追加</h2>
+      <p class="smallNote">slot1, slot1_label, slot2, slot2_label… の語順スロットCSVを読み込めます。</p>
+      <label>CSVファイル
+        <input id="csvFileInput" type="file" accept=".csv,text/csv">
+      </label>
+      <div class="buttonRow">
+        <button id="importCsvBtn" class="primary">CSVを問題に追加</button>
+        <button id="templateBtn">テンプレートCSV</button>
+      </div>
+      <div class="buttonRow">
+        <button id="clearImportedBtn">追加問題を削除</button>
+        <button id="resetBtn">履歴リセット</button>
+      </div>
+      <div id="csvStatus" class="customStatus"></div>
+    </div>
+
+    <div class="customBlock">
+      <h2>自由入力から問題を作る</h2>
+      <p class="smallNote">OpenAI APIキーを入れると、日本語文から語順スロット問題を作成して追加できます。</p>
+      <label>OpenAI APIキー
+        <input id="apiKeyInput" type="password" placeholder="sk-...">
+      </label>
+      <label>モデル
+        <input id="modelInput" type="text" value="gpt-4.1-mini">
+      </label>
+      <label>日本語文
+        <textarea id="customJpInput" placeholder="例：具体的には肩甲皮弁などが1つの血管茎で挙上可能である。"></textarea>
+      </label>
+      <div class="buttonRow">
+        <button id="generateCustomBtn" class="primary">この文で問題を作る</button>
+        <button id="clearCustomBtn">入力クリア</button>
+      </div>
+      <div id="customStatus" class="customStatus"></div>
+    </div>
+  </section>
+</section>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
